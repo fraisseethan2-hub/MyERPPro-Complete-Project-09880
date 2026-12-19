@@ -10,6 +10,11 @@ set_target_properties(MyERPPro.App PROPERTIES
 target_include_directories(MyERPPro.App PRIVATE
     ${CMAKE_SOURCE_DIR}/Resources
 )
+if(MSVC)
+    target_link_options(MyERPPro.App PRIVATE
+        "/MANIFESTINPUT:${CMAKE_SOURCE_DIR}/Resources/MyERPPro.manifest"
+    )
+endif()
 target_link_libraries(MyERPPro.App PRIVATE
     MyERPPro.Core
     MyERPPro.Security
