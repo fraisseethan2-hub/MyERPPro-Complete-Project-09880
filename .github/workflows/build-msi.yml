@@ -25,28 +25,29 @@ jobs:
         shell: pwsh
         run: |
           cmake --version
+          ninja --version
           cl 2>&1 | Select-Object -First 2
           dotnet --version
 
-      - name: Configurer CMake (Release x64)
+      - name: Configurer CMake avec Ninja et MSVC (Release x64)
         shell: pwsh
         run: |
-          cmake -S . -B build -G "Visual Studio 17 2022" -A x64
+          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
 
       - name: Compiler la solution complète en Release x64
         shell: pwsh
         run: |
-          cmake --build build --config Release --parallel
+          cmake --build build --parallel
 
       - name: Exécuter les tests automatisés (CTest)
         shell: pwsh
         run: |
-          ctest --test-dir build -C Release --output-on-failure
+          ctest --test-dir build --output-on-failure
 
       - name: Préparer le dossier de distribution (staging)
         shell: pwsh
         run: |
-          cmake --install build --config Release --prefix dist/MyERPPro
+          cmake --install build --prefix dist/MyERPPro
 
       - name: Installer WiX Toolset v4 CLI
         shell: pwsh
