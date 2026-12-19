@@ -1,0 +1,69 @@
+{
+  "application": {
+    "name": "My ERP Pro",
+    "version": "1.0.0",
+    "language": "fr-FR",
+    "dataDirectory": "%LOCALAPPDATA%\\MyERPPro",
+    "databaseFile": "myerppro.db",
+    "documentsDirectory": "Documents",
+    "backupsDirectory": "Backups",
+    "logsDirectory": "Logs",
+    "exportsDirectory": "Exports"
+  },
+  "company": {
+    "name": "Ma Société SAS",
+    "legalForm": "SAS",
+    "siret": "000 000 000 00000",
+    "vatNumber": "FR00000000000",
+    "address": "12 Rue de la République",
+    "postalCode": "75001",
+    "city": "Paris",
+    "country": "France",
+    "phone": "+33 1 00 00 00 00",
+    "email": "contact@masociete.fr",
+    "website": "https://www.masociete.fr",
+    "logoPath": ""
+  },
+  "finance": {
+    "currency": "EUR",
+    "currencySymbol": "€",
+    "defaultVatRate": 20.0,
+    "availableVatRates": [
+      0.0,
+      5.5,
+      10.0,
+      20.0
+    ],
+    "paymentTermsDays": 30,
+    "numbering": {
+      "quotePrefix": "DEV",
+      "orderPrefix": "CMD",
+      "invoicePrefix": "FAC",
+      "creditNotePrefix": "AVR",
+      "purchaseOrderPrefix": "ACH"
+    },
+    "eInvoicing": {
+      "enabled": false,
+      "format": "Factur-X-Ready",
+      "note": "Architecture évolutive préparée. Non certifiée PDP/PPF."
+    }
+  },
+  "ui": {
+    "theme": "light",
+    "accentColor": "#0F4C9C",
+    "fontFamily": "Segoe UI",
+    "sidebarExpanded": true,
+    "windowWidth": 1440,
+    "windowHeight": 900
+  },
+  "security": {
+    "passwordAlgorithm": "PBKDF2-HMAC-SHA256",
+    "pbkdf2Iterations": 100000,
+    "sessionTimeoutMinutes": 60,
+    "auditLogging": true
+  },
+  "backup": {
+    "autoBackupOnExit": true,
+    "maxBackupCount": 10
+  }
+}

@@ -1,0 +1,124 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
+     xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui">
+
+  <Package Name="My ERP Pro"
+           Manufacturer="My ERP Pro Software"
+           Version="1.0.0.0"
+           UpgradeCode="7A9B4C2D-8E1F-4B6A-9C3D-2E5F8A1B4C7D"
+           Language="1036"
+           Codepage="65001"
+           Scope="perMachine">
+
+    <SummaryInformation Description="Installateur officiel de My ERP Pro (PGI Windows x64)"
+                        Manufacturer="My ERP Pro Software" />
+
+    <MajorUpgrade DowngradeErrorMessage="Une version plus récente de My ERP Pro est déjà installée."
+                  AllowSameVersionUpgrades="yes" />
+
+    <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
+
+    <Icon Id="MyERPProIcon" SourceFile="$(var.StagingDir)\Resources\MyERPPro.ico" />
+    <Property Id="ARPPRODUCTICON" Value="MyERPProIcon" />
+    <Property Id="ARPHELPLINK" Value="https://github.com/" />
+    <Property Id="ARPCOMMENTS" Value="Progiciel de Gestion Intégré Windows natif (C++20 / Win32 / Direct2D / SQLite)" />
+
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="INSTALLFOLDER" Name="My ERP Pro">
+        <Directory Id="DIR_Resources" Name="Resources" />
+        <Directory Id="DIR_Languages" Name="Languages" />
+      </Directory>
+    </StandardDirectory>
+
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Directory Id="ApplicationProgramsFolder" Name="My ERP Pro" />
+    </StandardDirectory>
+
+    <StandardDirectory Id="DesktopFolder" />
+
+    <ComponentGroup Id="ProductComponents" Directory="INSTALLFOLDER">
+      <Component Id="MainExecutable" Guid="1A2B3C4D-5E6F-4A7B-8C9D-0E1F2A3B4C5D">
+        <File Id="MyERPProExe" Source="$(var.StagingDir)\MyERPPro.exe" KeyPath="yes" />
+      </Component>
+      <Component Id="CoreDll" Guid="2B3C4D5E-6F7A-4B8C-9D0E-1F2A3B4C5D6E">
+        <File Source="$(var.StagingDir)\MyERPPro.Core.dll" KeyPath="yes" />
+      </Component>
+      <Component Id="SecurityDll" Guid="3C4D5E6F-7A8B-4C9D-0E1F-2A3B4C5D6E7F">
+        <File Source="$(var.StagingDir)\MyERPPro.Security.dll" KeyPath="yes" />
+      </Component>
+      <Component Id="DataDll" Guid="4D5E6F7A-8B9C-4D0E-1F2A-3B4C5D6E7F8A">
+        <File Source="$(var.StagingDir)\MyERPPro.Data.dll" KeyPath="yes" />
+      </Component>
+      <Component Id="InventoryDll" Guid="5E6F7A8B-9C0D-4E1F-2A3B-4C5D6E7F8A9B">
+        <File Source="$(var.StagingDir)\MyERPPro.Inventory.dll" KeyPath="yes" />
+      </Component>
+      <Component Id="SalesDll" Guid="6F7A8B9C-0D1E-4F2A-3B4C-5D6E7F8A9B0C">
+        <File Source="$(var.StagingDir)\MyERPPro.Sales.dll" KeyPath="yes" />
+      </Component>
+      <Component Id="AccountingDll" Guid="7A8B9C0D-1E2F-4A3B-4C5D-6E7F8A9B0C1D">
+        <File Source="$(var.StagingDir)\MyERPPro.Accounting.dll" KeyPath="yes" />
+      </Component>
+      <Component Id="HRDll" Guid="8B9C0D1E-2F3A-4B4C-5D6E-7F8A9B0C1D2E">
+        <File Source="$(var.StagingDir)\MyERPPro.HR.dll" KeyPath="yes" />
+      </Component>
+      <Component Id="BusinessDll" Guid="9C0D1E2F-3A4B-4C5D-6E7F-8A9B0C1D2E3F">
+        <File Source="$(var.StagingDir)\MyERPPro.Business.dll" KeyPath="yes" />
+      </Component>
+      <Component Id="ReportingDll" Guid="0D1E2F3A-4B5C-4D6E-7F8A-9B0C1D2E3F4A">
+        <File Source="$(var.StagingDir)\MyERPPro.Reporting.dll" KeyPath="yes" />
+      </Component>
+      <Component Id="UIDll" Guid="1E2F3A4B-5C6D-4E7F-8A9B-0C1D2E3F4A5B">
+        <File Source="$(var.StagingDir)\MyERPPro.UI.dll" KeyPath="yes" />
+      </Component>
+      <Component Id="AppConfig" Guid="2F3A4B5C-6D7E-4F8A-9B0C-1D2E3F4A5B6C">
+        <File Source="$(var.StagingDir)\Configuration.json" KeyPath="yes" />
+      </Component>
+    </ComponentGroup>
+
+    <ComponentGroup Id="ResourceComponents" Directory="DIR_Resources">
+      <Component Id="AppIconFile" Guid="3A4B5C6D-7E8F-4A9B-0C1D-2E3F4A5B6C7D">
+        <File Source="$(var.StagingDir)\Resources\MyERPPro.ico" KeyPath="yes" />
+      </Component>
+      <Component Id="AppPngFile" Guid="4B5C6D7E-8F9A-4B0C-1D2E-3F4A5B6C7D8E">
+        <File Source="$(var.StagingDir)\Resources\MyERPPro_256.png" KeyPath="yes" />
+      </Component>
+    </ComponentGroup>
+
+    <ComponentGroup Id="LanguageComponents" Directory="DIR_Languages">
+      <Component Id="LangFrFile" Guid="5C6D7E8F-9A0B-4C1D-2E3F-4A5B6C7D8E9F">
+        <File Source="$(var.StagingDir)\Languages\fr-FR.json" KeyPath="yes" />
+      </Component>
+    </ComponentGroup>
+
+    <!-- Start Menu & Desktop Shortcuts (User data in %LOCALAPPDATA%\MyERPPro is preserved on uninstall) -->
+    <Component Id="StartMenuShortcut" Directory="ApplicationProgramsFolder" Guid="6D7E8F9A-0B1C-4D2E-3F4A-5B6C7D8E9F0A">
+      <Shortcut Id="ApplicationStartMenuShortcut"
+                Name="My ERP Pro"
+                Description="Progiciel de Gestion Intégré"
+                Target="[INSTALLFOLDER]MyERPPro.exe"
+                WorkingDirectory="INSTALLFOLDER"
+                Icon="MyERPProIcon" />
+      <RemoveFolder Id="CleanUpShortCut" On="uninstall" />
+      <RegistryValue Root="HKCU" Key="Software\MyERPPro" Name="installed_startmenu" Type="integer" Value="1" KeyPath="yes" />
+    </Component>
+
+    <Component Id="DesktopShortcut" Directory="DesktopFolder" Guid="7E8F9A0B-1C2D-4E3F-4A5B-6C7D8E9F0A1B">
+      <Shortcut Id="ApplicationDesktopShortcut"
+                Name="My ERP Pro"
+                Description="Progiciel de Gestion Intégré"
+                Target="[INSTALLFOLDER]MyERPPro.exe"
+                WorkingDirectory="INSTALLFOLDER"
+                Icon="MyERPProIcon" />
+      <RegistryValue Root="HKCU" Key="Software\MyERPPro" Name="installed_desktop" Type="integer" Value="1" KeyPath="yes" />
+    </Component>
+
+    <Feature Id="ProductFeature" Title="My ERP Pro" Level="1">
+      <ComponentGroupRef Id="ProductComponents" />
+      <ComponentGroupRef Id="ResourceComponents" />
+      <ComponentGroupRef Id="LanguageComponents" />
+      <ComponentRef Id="StartMenuShortcut" />
+      <ComponentRef Id="DesktopShortcut" />
+    </Feature>
+
+    <ui:WixUI Id="WixUI_InstallDir" InstallDirectory="INSTALLFOLDER" />
+  </Package>
+</Wix>

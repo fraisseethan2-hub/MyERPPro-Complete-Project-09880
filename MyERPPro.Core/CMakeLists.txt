@@ -1,0 +1,9 @@
+file(GLOB_RECURSE MOD_SOURCES CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/src/*.cpp")
+file(GLOB_RECURSE MOD_HEADERS CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/include/*.h")
+
+myerp_add_module(MyERPPro.Core MYERP_CORE
+    SOURCES ${MOD_SOURCES}
+    HEADERS ${MOD_HEADERS}
+    DEPS nlohmann_json::nlohmann_json
+    SYSLIBS shell32 ole32 shlwapi
+)

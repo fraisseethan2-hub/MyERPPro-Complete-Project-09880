@@ -1,0 +1,80 @@
+name: Build My ERP Pro (Windows x64 + MSI)
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-windows-msi:
+    name: Compilation MSVC x64, Tests & Génération MSI
+    runs-on: windows-latest
+
+    steps:
+      - name: Récupérer le code source
+        uses: actions/checkout@v4
+
+      - name: Configurer Visual Studio Build Tools (MSVC x64)
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+
+      - name: Vérifier les versions des outils
+        shell: pwsh
+        run: |
+          cmake --version
+          cl 2>&1 | Select-Object -First 2
+          dotnet --version
+
+      - name: Configurer CMake (Release x64)
+        shell: pwsh
+        run: |
+          cmake -S . -B build -G "Visual Studio 17 2022" -A x64
+
+      - name: Compiler la solution complète en Release x64
+        shell: pwsh
+        run: |
+          cmake --build build --config Release --parallel
+
+      - name: Exécuter les tests automatisés (CTest)
+        shell: pwsh
+        run: |
+          ctest --test-dir build -C Release --output-on-failure
+
+      - name: Préparer le dossier de distribution (staging)
+        shell: pwsh
+        run: |
+          cmake --install build --config Release --prefix dist/MyERPPro
+
+      - name: Installer WiX Toolset v4 CLI
+        shell: pwsh
+        run: |
+          dotnet tool install --global wix --version 4.0.5
+          wix extension add -g WixToolset.UI.wixext/4.0.5
+          wix --version
+
+      - name: Générer l'installateur MSI x64
+        shell: pwsh
+        run: |
+          ./scripts/package-msi.ps1 -StagingDir "dist/MyERPPro" -OutputMsi "dist/MyERPPro-Setup-x64.msi"
+
+      - name: Vérifier l'intégrité des livrables
+        shell: pwsh
+        run: |
+          ./scripts/verify-deliverables.ps1 -StagingDir "dist/MyERPPro" -MsiPath "dist/MyERPPro-Setup-x64.msi"
+
+      - name: Publier l'installateur MSI
+        uses: actions/upload-artifact@v4
+        with:
+          name: MyERPPro-Setup-x64-MSI
+          path: dist/MyERPPro-Setup-x64.msi
+          if-no-files-found: error
+
+      - name: Publier les binaires portables (EXE + DLL + Ressources)
+        uses: actions/upload-artifact@v4
+        with:
+          name: MyERPPro-Portable-x64
+          path: dist/MyERPPro/
+          if-no-files-found: error

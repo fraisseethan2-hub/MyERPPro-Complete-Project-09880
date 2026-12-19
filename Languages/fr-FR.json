@@ -1,0 +1,48 @@
+{
+  "app_title": "My ERP Pro — Progiciel de Gestion Intégré",
+  "nav": {
+    "dashboard": "Tableau de bord",
+    "customers": "Clients (CRM)",
+    "sales": "Ventes & Devis",
+    "invoicing": "Facturation",
+    "purchases": "Fournisseurs & Achats",
+    "inventory": "Stocks",
+    "accounting": "Comptabilité & Finances",
+    "hr": "Ressources humaines",
+    "projects": "Projets & Tâches",
+    "documents": "Gestion documentaire",
+    "users": "Utilisateurs & Droits",
+    "reports": "Rapports & Stats",
+    "settings": "Paramètres"
+  },
+  "common": {
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "add": "Nouveau",
+    "edit": "Modifier",
+    "delete": "Supprimer",
+    "search": "Rechercher...",
+    "export_csv": "Exporter CSV",
+    "export_pdf": "Exporter PDF",
+    "export_json": "Exporter JSON",
+    "refresh": "Actualiser",
+    "status": "Statut",
+    "actions": "Actions",
+    "confirm_delete": "Confirmer la suppression ?",
+    "access_denied": "Accès refusé : permissions insuffisantes pour ce module."
+  },
+  "roles": {
+    "ADMIN": "Administrateur",
+    "DIRECTION": "Direction",
+    "ACCOUNTING": "Comptabilité",
+    "SALES": "Commercial",
+    "INVENTORY": "Gestionnaire de stock",
+    "HR": "Ressources humaines",
+    "VIEWER": "Consultation"
+  },
+  "disclaimers": {
+    "accounting": "Outil de comptabilité de gestion indicative. Non certifié au sens des obligations fiscales réglementaires sans validation spécialisée.",
+    "einvoicing": "Architecture évolutive pour la facturation électronique française. Logiciel non certifié PDP/PPF à ce stade.",
+    "hr": "Gestion administrative RH interne. Aucune paie réglementaire DSN automatisée n'est intégrée sans validation dédiée."
+  }
+}
