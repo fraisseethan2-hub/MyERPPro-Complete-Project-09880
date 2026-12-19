@@ -501,8 +501,7 @@ void MainWindow::ExportCurrentTableCsv(const std::string& defaultName) {
     std::string path = Core::Utils::GetExportsDir() + "\\" + defaultName + "_" + Core::Utils::CurrentDateISO() + ".csv";
     auto res = Reporting::ReportingService::ExportTableCsv(path, m_lastHeaders, m_lastRows);
     if (res.ok) {
-        MessageBoxW(m_hwnd, Core::Utils::Utf8ToWide("Export CSV réussi :
-" + path).c_str(), L"Export CSV", MB_ICONINFORMATION);
+        MessageBoxW(m_hwnd, Core::Utils::Utf8ToWide("Export CSV réussi :\n" + path).c_str(), L"Export CSV", MB_ICONINFORMATION);
     } else {
         MessageBoxW(m_hwnd, Core::Utils::Utf8ToWide(res.error).c_str(), L"Erreur Export", MB_ICONERROR);
     }
@@ -518,8 +517,7 @@ void MainWindow::ExportCurrentTablePdf(const std::string& defaultName, const std
     }
     auto res = Reporting::ReportingService::ExportSimplePdf(path, title, lines);
     if (res.ok) {
-        MessageBoxW(m_hwnd, Core::Utils::Utf8ToWide("Rapport PDF généré :
-" + path).c_str(), L"Export PDF", MB_ICONINFORMATION);
+        MessageBoxW(m_hwnd, Core::Utils::Utf8ToWide("Rapport PDF généré :\n" + path).c_str(), L"Export PDF", MB_ICONINFORMATION);
     } else {
         MessageBoxW(m_hwnd, Core::Utils::Utf8ToWide(res.error).c_str(), L"Erreur PDF", MB_ICONERROR);
     }
@@ -529,8 +527,7 @@ void MainWindow::ExportCurrentTableJson(const std::string& defaultName, const st
     std::string path = Core::Utils::GetExportsDir() + "\\" + defaultName + "_" + Core::Utils::CurrentDateISO() + ".json";
     auto res = Reporting::ReportingService::ExportJson(path, title, m_lastHeaders, m_lastRows);
     if (res.ok) {
-        MessageBoxW(m_hwnd, Core::Utils::Utf8ToWide("Export JSON réussi :
-" + path).c_str(), L"Export JSON", MB_ICONINFORMATION);
+        MessageBoxW(m_hwnd, Core::Utils::Utf8ToWide("Export JSON réussi :\n" + path).c_str(), L"Export JSON", MB_ICONINFORMATION);
     } else {
         MessageBoxW(m_hwnd, Core::Utils::Utf8ToWide(res.error).c_str(), L"Erreur JSON", MB_ICONERROR);
     }
@@ -654,8 +651,7 @@ void MainWindow::HandleAction(int idx) {
                 auto cust = m_sales.GetCustomer(inv.value.customerId);
                 std::string pdfPath = Core::Utils::GetExportsDir() + "\\" + inv.value.number + ".pdf";
                 auto r = Reporting::ReportingService::ExportInvoicePdf(pdfPath, m_settings, inv.value, cust.value);
-                MessageBoxW(m_hwnd, Core::Utils::Utf8ToWide(r.ok ? ("PDF facture généré :
-" + pdfPath) : r.error).c_str(),
+                MessageBoxW(m_hwnd, Core::Utils::Utf8ToWide(r.ok ? ("PDF facture généré :\n" + pdfPath) : r.error).c_str(),
                             L"Facture PDF", r.ok ? MB_ICONINFORMATION : MB_ICONERROR);
             }
         } else if (idx == 3 && selId > 0) {
@@ -757,20 +753,12 @@ void MainWindow::HandleAction(int idx) {
         } else if (idx == 2) {
             auto s = m_accounting.ComputeFinancialSummary();
             std::ostringstream oss;
-            oss << "Synthèse financière indicative (non certifiée)
-
-"
-                << "Produits (Classe 7) : " << Core::Utils::FormatMoney(s.totalRevenue) << "
-"
-                << "Charges (Classe 6)  : " << Core::Utils::FormatMoney(s.totalExpenses) << "
-"
-                << "Résultat net        : " << Core::Utils::FormatMoney(s.netResult) << "
-
-"
-                << "Trésorerie (512)    : " << Core::Utils::FormatMoney(s.cashBalance) << "
-"
-                << "Créances clients    : " << Core::Utils::FormatMoney(s.receivables) << "
-"
+            oss << "Synthèse financière indicative (non certifiée)\n\n"
+                << "Produits (Classe 7) : " << Core::Utils::FormatMoney(s.totalRevenue) << "\n"
+                << "Charges (Classe 6)  : " << Core::Utils::FormatMoney(s.totalExpenses) << "\n"
+                << "Résultat net        : " << Core::Utils::FormatMoney(s.netResult) << "\n\n"
+                << "Trésorerie (512)    : " << Core::Utils::FormatMoney(s.cashBalance) << "\n"
+                << "Créances clients    : " << Core::Utils::FormatMoney(s.receivables) << "\n"
                 << "Dettes fournisseurs : " << Core::Utils::FormatMoney(s.payables);
             MessageBoxW(m_hwnd, Core::Utils::Utf8ToWide(oss.str()).c_str(), L"Bilan & Résultat indicatif", MB_ICONINFORMATION);
         } else if (idx == 3) {
@@ -912,8 +900,7 @@ void MainWindow::HandleAction(int idx) {
         } else if (idx == 1) {
             std::string bkp = Core::Utils::GetBackupsDir() + "\\backup_" + Core::Utils::CurrentDateISO() + ".db";
             auto r = m_db.BackupTo(bkp);
-            MessageBoxW(m_hwnd, Core::Utils::Utf8ToWide(r.ok ? ("Sauvegarde SQLite créée :
-" + bkp) : r.error).c_str(),
+            MessageBoxW(m_hwnd, Core::Utils::Utf8ToWide(r.ok ? ("Sauvegarde SQLite créée :\n" + bkp) : r.error).c_str(),
                         L"Sauvegarde", r.ok ? MB_ICONINFORMATION : MB_ICONERROR);
         } else if (idx == 2) {
             wchar_t fileBuf[MAX_PATH]{};
@@ -1086,10 +1073,7 @@ LRESULT MainWindow::HandleMessage(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp) {
             else if (id == IDC_NOTIF_BTN) {
                 auto notifs = m_db.GetNotifications(false, 10);
                 std::ostringstream oss;
-                for (const auto& n : notifs) oss << "[" << n.level << "] " << n.title << "
-" << n.message << "
-
-";
+                for (const auto& n : notifs) oss << "[" << n.level << "] " << n.title << "\n" << n.message << "\n\n";
                 if (notifs.empty()) oss << "Aucune alerte active.";
                 MessageBoxW(m_hwnd, Core::Utils::Utf8ToWide(oss.str()).c_str(), L"Notifications & Alertes", MB_ICONINFORMATION);
                 m_db.MarkAllNotificationsRead();
